@@ -293,9 +293,12 @@ function splitCompactionContent(content: string): CompactionSplit | null {
 function MessageBubble({
   msg,
   highlight,
+  userLabel,
 }: {
   msg: SessionMessage;
   highlight?: string;
+  /** The platform sender for this session, when the gateway recorded one. */
+  userLabel?: string | null;
 }) {
   const { t } = useI18n();
 
@@ -351,6 +354,7 @@ function MessageBubble({
         <MessageBubble
           msg={{ ...msg, content: compactionSplit.summary }}
           highlight={highlight}
+          userLabel={userLabel}
         />
         <MessageBubble
           msg={{
@@ -363,6 +367,7 @@ function MessageBubble({
             // content because it no longer starts with the prefix.
           }}
           highlight={highlight}
+          userLabel={userLabel}
         />
       </>
     );
@@ -376,7 +381,9 @@ function MessageBubble({
     ? ROLE_STYLES.compaction.label
     : msg.tool_name
       ? `${t.sessions.roles.tool}: ${msg.tool_name}`
-      : style.label;
+      : msg.role === "user" && userLabel
+        ? userLabel
+        : style.label;
 
   // Check if any search term appears as a prefix of any word in content
   const isHit = (() => {
@@ -431,9 +438,11 @@ function MessageBubble({
 function MessageList({
   messages,
   highlight,
+  userLabel,
 }: {
   messages: SessionMessage[];
   highlight?: string;
+  userLabel?: string | null;
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -455,7 +464,12 @@ function MessageList({
       className="flex flex-col gap-3 max-h-[600px] overflow-y-auto pr-2"
     >
       {messages.map((msg, i) => (
-        <MessageBubble key={i} msg={msg} highlight={highlight} />
+        <MessageBubble
+          key={i}
+          msg={msg}
+          highlight={highlight}
+          userLabel={userLabel}
+        />
       ))}
     </div>
   );
@@ -751,7 +765,11 @@ function SessionRow({
             </p>
           )}
           {messages && messages.length > 0 && (
-            <MessageList messages={messages} highlight={searchQuery} />
+            <MessageList
+              messages={messages}
+              highlight={searchQuery}
+              userLabel={session.user_id}
+            />
           )}
         </div>
       )}

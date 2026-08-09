@@ -1,0 +1,4 @@
+# Mixin credentials — never commit these.
+keystore*.json
+*keystore*.json
+*.pem

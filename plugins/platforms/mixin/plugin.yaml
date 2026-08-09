@@ -1,0 +1,45 @@
+name: mixin-platform
+label: Mixin Messenger
+kind: platform
+version: 1.0.0
+description: >
+  Mixin Messenger gateway adapter for Hermes Agent.
+  Connects to Mixin's Blaze WebSocket to receive messages and relays
+  them to the Hermes agent. Replies are sent via the Mixin REST API.
+  Uses Ed25519 JWT authentication from a keystore.json file.
+  No external dependencies — uses venv cryptography/httpx/websockets.
+author: Hermes Agent contributors
+requires_env: []
+optional_env:
+  - name: MIXIN_APP_ID
+    description: "Mixin bot app_id (from keystore.json / developers.mixin.one)"
+    prompt: "Mixin app_id"
+    password: false
+  - name: MIXIN_SESSION_ID
+    description: "Mixin bot session_id (from keystore.json / developers.mixin.one)"
+    prompt: "Mixin session_id"
+    password: false
+  - name: MIXIN_SERVER_PUBLIC_KEY
+    description: "Mixin server_public_key (from keystore.json)"
+    prompt: "Mixin server_public_key"
+    password: false
+  - name: MIXIN_SESSION_PRIVATE_KEY
+    description: "Mixin session_private_key (from keystore.json) — signs all API requests"
+    prompt: "Mixin session_private_key"
+    password: true
+  - name: MIXIN_KEYSTORE_PATH
+    description: "Alternative: path to a Mixin keystore.json file (instead of the four MIXIN_* identity vars)"
+    prompt: "Keystore JSON path (alternative to identity vars)"
+    password: true
+  - name: MIXIN_ALLOWED_USERS
+    description: "Comma-separated Mixin user UUIDs allowed to talk to the bot"
+    prompt: "Allowed user UUIDs (comma-separated)"
+    password: false
+  - name: MIXIN_ALLOW_ALL_USERS
+    description: "Allow any Mixin user to talk to the bot (dev only)"
+    prompt: "Allow all users? (true/false)"
+    password: false
+  - name: MIXIN_HOME_CHANNEL
+    description: "Default conversation_id or user_id for cron / notification delivery"
+    prompt: "Home channel ID (or empty)"
+    password: false

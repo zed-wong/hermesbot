@@ -1889,6 +1889,10 @@ export interface StatusResponse {
 export interface SessionInfo {
   id: string;
   source: string | null;
+  /** Human-facing sender/chat name recorded by the gateway platform adapter. */
+  display_name?: string | null;
+  /** Stable platform sender identity; fallback when no display name exists. */
+  user_id?: string | null;
   model: string | null;
   title: string | null;
   started_at: number;
